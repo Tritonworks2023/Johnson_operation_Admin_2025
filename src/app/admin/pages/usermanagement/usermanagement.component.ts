@@ -70,19 +70,7 @@ export class UsermanagementComponent implements OnInit {
 
   user_status_list = [{ status: "Available" }, { status: "Not Available" }];
 
-  user_designation_list = [
-    { status: "Admin" },
-    { status: "Manager" },
-    { status: "Field Visit" },
-    { status: "Operation" },
-    { status: "Mobile User" },
-    { status: "Oper Tech" },
-    { status: "Operation MOD" },
-    { status: "Operation Escal" },
-    // {status : "JIC Tech"},
-    { status: "EREC" },
-    { status: "TRAINEE" }
-  ];
+  user_designation_list = [];
 
 selectedBranch: string = '';
 
@@ -120,11 +108,18 @@ selectedBranch: string = '';
     this.update_button = true;
     this.isLoading = true;
     this.getAllBranchList()
+    this.getUserDesignation();
     if(this.userRole == 'Admin'){
       this.getBranchList();
     } else{
       this.getBranchByuser();
     }
+  }
+
+  getUserDesignation() {
+    this._api.getUserDesignation().subscribe((response: any) => {
+      this.user_designation_list = response.Data;
+    });
   }
 
   listpettype() {

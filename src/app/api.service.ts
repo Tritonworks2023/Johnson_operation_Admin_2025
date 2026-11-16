@@ -713,4 +713,7 @@ export class ApiService {
     let endPoint = this.apiUrl + 'opr-phase2/adho-access/get_adho_access/'+ id;
     return this.http.get(endPoint);
   }
+  getUserDesignation() {
+    return this.http.get(this.apiUrl + "user_management/designation_list");
+  }
 }
