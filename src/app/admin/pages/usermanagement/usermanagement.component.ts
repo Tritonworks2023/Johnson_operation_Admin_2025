@@ -369,7 +369,7 @@ selectedBranch: string = '';
   excelDownload() {
     const excelData = [];
     const value = this.rows;
-    value.map((d) => {
+    value.map((d:any) => {
       excelData.push({
         "User Id": d.user_id,
         Name: d.user_name,
@@ -379,6 +379,9 @@ selectedBranch: string = '';
         "Imei Code": d.imie_code,
         "Agent code": d.agent_code,
         Location: d.location,
+        Department: d.dept,
+        Status: d.user_status,
+        Remarks: d.remarks,
       });
     });
     this.excelService.exportAsExcelFile(excelData, "User Details");
