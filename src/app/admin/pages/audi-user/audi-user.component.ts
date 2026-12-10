@@ -342,6 +342,8 @@ export class AudiUserComponent implements OnInit {
       this.user_id = "";
       this.user_name =  "";
       this.user_email_id ="";
+      this.emp_id = "";
+      this.branch_code = "";
       this.user_password = "";
       this.imie_code  = "";
       this.agent_code = "";

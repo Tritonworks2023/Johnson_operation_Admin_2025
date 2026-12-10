@@ -25,3 +25,7 @@ Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protrac
 ## Further help
 
 To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI README](https://github.com/angular/angular-cli/blob/master/README.md).
+
+## API documentation
+
+See [API reference](docs/API.md) for the routes called by the Angular client and a short description of each `ApiService` function. Request and response schemas are not included because this repository does not contain the API server.

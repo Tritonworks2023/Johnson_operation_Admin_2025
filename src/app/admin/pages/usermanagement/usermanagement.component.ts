@@ -70,19 +70,7 @@ export class UsermanagementComponent implements OnInit {
 
   user_status_list = [{ status: "Available" }, { status: "Not Available" }];
 
-  user_designation_list = [
-    { status: "Admin" },
-    { status: "Manager" },
-    { status: "Field Visit" },
-    { status: "Operation" },
-    { status: "Mobile User" },
-    { status: "Oper Tech" },
-    { status: "Operation MOD" },
-    { status: "Operation Escal" },
-    // {status : "JIC Tech"},
-    { status: "EREC" },
-    { status: "TRAINEE" }
-  ];
+  user_designation_list = [];
 
 selectedBranch: string = '';
 
@@ -120,11 +108,18 @@ selectedBranch: string = '';
     this.update_button = true;
     this.isLoading = true;
     this.getAllBranchList()
+    this.getUserDesignation();
     if(this.userRole == 'Admin'){
       this.getBranchList();
     } else{
       this.getBranchByuser();
     }
+  }
+
+  getUserDesignation() {
+    this._api.getUserDesignation().subscribe((response: any) => {
+      this.user_designation_list = response.Data;
+    });
   }
 
   listpettype() {
@@ -374,7 +369,7 @@ selectedBranch: string = '';
   excelDownload() {
     const excelData = [];
     const value = this.rows;
-    value.map((d) => {
+    value.map((d:any) => {
       excelData.push({
         "User Id": d.user_id,
         Name: d.user_name,
@@ -384,6 +379,9 @@ selectedBranch: string = '';
         "Imei Code": d.imie_code,
         "Agent code": d.agent_code,
         Location: d.location,
+        Department: d.dept,
+        Status: d.user_status,
+        Remarks: d.remarks,
       });
     });
     this.excelService.exportAsExcelFile(excelData, "User Details");
