@@ -1,5 +1,5 @@
 import { Inject, Injectable } from "@angular/core";
-import { HttpClient, HttpRequest } from "@angular/common/http";
+import { HttpClient, HttpHeaders, HttpRequest } from "@angular/common/http";
 import { Location } from "@angular/common";
 import { environment } from "../environments/environment";
 import { SESSION_STORAGE, StorageService } from "ngx-webstorage-service";
@@ -12,6 +12,29 @@ export class ApiService {
   apiUrl = environment.apiUrl;
   imgUrl = environment.imageURL;
   constructor(private http: HttpClient, private location: Location, @Inject(SESSION_STORAGE) private storage: StorageService) {}
+
+  private authHeaders(): HttpHeaders {
+    const userRole = this.storage.get("user_typess");
+    if (!userRole || userRole.toLowerCase() === "admin") {
+      return new HttpHeaders();
+    }
+
+    const userDetails = this.storage.get("user_details");
+    let headers = new HttpHeaders();
+
+    if (userDetails?.accessToken) {
+      headers = headers.set("Authorization", `Bearer ${userDetails.accessToken}`);
+    }
+    if (userDetails?.device_id) {
+      headers = headers.set("x-device-id", userDetails.device_id);
+    }
+
+    return headers;
+  }
+
+  private authRequestOptions() {
+    return { headers: this.authHeaders() };
+  }
 
   ////User type API//////
   user_type_list() {
@@ -88,7 +111,10 @@ export class ApiService {
 
   ////Active Details Management API//////
   activedetail_list() {
-    return this.http.get(this.apiUrl + "activedetail_management/getlist");
+    return this.http.get(
+      this.apiUrl + "activedetail_management/getlist",
+      this.authRequestOptions()
+    );
   }
   activedetail_insert(data) {
     return this.http.post(this.apiUrl + "activedetail_management/create", data);
@@ -239,7 +265,8 @@ export class ApiService {
   fetch_data_admin(data) {
     return this.http.post(
       this.apiUrl + "data_store_management/fetch_data_admin",
-      data
+      data,
+      this.authRequestOptions()
     );
   }
 
@@ -251,11 +278,18 @@ export class ApiService {
   }
 
   fetch_address(data) {
-    return this.http.post(this.apiUrl + "job_no_managment/fetch_address", data);
+    return this.http.post(
+      this.apiUrl + "job_no_managment/fetch_address",
+      data,
+      this.authRequestOptions()
+    );
   }
 
   getlist_userdetail() {
-    return this.http.get(this.apiUrl + "user_management/getlist");
+    return this.http.get(
+      this.apiUrl + "user_management/getlist",
+      this.authRequestOptions()
+    );
   }
   getuserdetailInOracle(data:any) {
     return this.http.post(this.apiUrl + "user_management/search_opr_employee", data);
@@ -307,7 +341,8 @@ export class ApiService {
   audit_userdetail_login(data) {
     return this.http.post(
       this.apiUrl + "audit_user_management/mobile/login_page",
-      data
+      data,
+      this.authRequestOptions()
     );
   }
 
@@ -338,7 +373,7 @@ export class ApiService {
     } else if (data.BRCODE) {
       endPoint += `&BRCODE=${data.BRCODE}`;
     }
-    return this.http.get(endPoint);
+    return this.http.get(endPoint, this.authRequestOptions());
   }
   attendance_insert(data) {
     return this.http.post(this.apiUrl + "attendance/create", data);
@@ -359,7 +394,10 @@ export class ApiService {
 
   ////Job Management API//////
   Joint_inspection_jobdetail_list() {
-    return this.http.get(this.apiUrl + "joininspection/getlist");
+    return this.http.get(
+      this.apiUrl + "joininspection/getlist",
+      this.authRequestOptions()
+    );
   }
   Joint_inspection_jobdetail_insert(data) {
     return this.http.post(this.apiUrl + "joininspection/create", data);
@@ -393,7 +431,10 @@ export class ApiService {
 
   ////New Group Management API//////
   new_groupdetail_list() {
-    return this.http.get(this.apiUrl + "new_group_detail_managment/getlist");
+    return this.http.get(
+      this.apiUrl + "new_group_detail_managment/getlist",
+      this.authRequestOptions()
+    );
   }
 
   fetch_data_activity() {
@@ -534,7 +575,10 @@ export class ApiService {
   }
   //location mapping
   getBranchList() {
-    return this.http.get(this.apiUrl + "mod/kyc/branch_code");
+    return this.http.get(
+      this.apiUrl + "mod/kyc/branch_code",
+      this.authRequestOptions()
+    );
   }
 
   getBranchListByuserId() {
@@ -542,7 +586,11 @@ export class ApiService {
     const data = {
       JEMPNO: user_details?.emp_id
     }
-    return this.http.post(this.apiUrl + "audit_user_management/getbranch", data);
+    return this.http.post(
+      this.apiUrl + "audit_user_management/getbranch",
+      data,
+      this.authRequestOptions()
+    );
   }
   //break down
   getbreak_down() {
@@ -629,14 +677,16 @@ export class ApiService {
   time_sheet(data) {
     return this.http.post(
       this.apiUrl + "operation-timesheet/getTimeSheetForAdmin",
-      data
+      data,
+      this.authRequestOptions()
     );
   }
 
   time_sheet_ercTrainee(data:any) {
     return this.http.post(
       this.apiUrl + "operation-timesheet/get_erec_ts_admin",
-      data
+      data,
+      this.authRequestOptions()
     );
   }
 
@@ -714,6 +764,9 @@ export class ApiService {
     return this.http.get(endPoint);
   }
   getUserDesignation() {
-    return this.http.get(this.apiUrl + "user_management/designation_list");
+    return this.http.get(
+      this.apiUrl + "user_management/designation_list",
+      this.authRequestOptions()
+    );
   }
 }
