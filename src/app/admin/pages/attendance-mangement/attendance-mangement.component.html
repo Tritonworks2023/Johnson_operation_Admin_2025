@@ -93,15 +93,15 @@
   <ng-template pTemplate="body" let-item  let-i="rowIndex">
     <tr class="tdrow">
           <td>{{i+1}}</td>
-          <td>{{item.firstRecord.BRCODE}}</td>
-          <td>{{item.firstRecord.EMPNO}}</td>
-          <td>{{item.firstRecord.EMPNAME}}</td>
-          <td>{{item.firstRecord.DEPT}}</td>
-          <td>{{item.firstRecord.ENTRYDT | date:'medium' }}</td>
-          <td>{{item.firstRecord.CHECKINTIME}}</td>
-          <td>{{item.firstRecord.CHECKINADDRESS}}</td>
-          <td>{{item.lastRecord.CHECKOUTTIME?item.lastRecord.CHECKOUTTIME:'-'}}</td>
-          <td>{{item.lastRecord.CHECKOUTADDRESS?item.lastRecord.CHECKOUTADDRESS:'-'}}</td>
+          <td>{{item?.firstRecord?.BRCODE}}</td>
+          <td>{{item?.firstRecord?.EMPNO}}</td>
+          <td>{{item?.firstRecord?.EMPNAME}}</td>
+          <td>{{item?.firstRecord?.DEPT}}</td>
+          <td>{{item?.firstRecord?.ENTRYDT | date:'medium' }}</td>
+          <td>{{item?.firstRecord?.CHECKINTIME}}</td>
+          <td>{{item?.firstRecord?.CHECKINADDRESS}}</td>
+          <td>{{item?.lastRecord?.CHECKOUTTIME?item?.lastRecord?.CHECKOUTTIME:'-'}}</td>
+          <td>{{item?.lastRecord?.CHECKOUTADDRESS?item?.lastRecord?.CHECKOUTADDRESS:'-'}}</td>
           <td class="act text-center" *ngIf="userType == 'Admin'">
               <i style="color: #fd2c3a;" class="fa fa-trash" aria-hidden="true" pTooltip="Delete" (click)="deleteConfirm(item._id)"></i>
           </td>
