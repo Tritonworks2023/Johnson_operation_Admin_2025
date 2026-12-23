@@ -44,14 +44,14 @@
               <div class="col-md-2 mb-2 d-flex flex-column">
                 <label for="startDate" class="form-label">Start Date</label>
                 <p-calendar id="startDate" [(ngModel)]="S_Date" [showIcon]="true" placeholder="Start Date"
-                  class="w-100">
+                  class="w-100" (ngModelChange)="onStartDateChange($event)">
                 </p-calendar>
               </div>
 
               <!-- End Date -->
               <div class="col-md-2 mb-2 d-flex flex-column">
                 <label for="endDate" class="form-label">End Date</label>
-                <p-calendar id="endDate" [(ngModel)]="E_Date" [showIcon]="true" placeholder="End Date" class="w-100">
+                <p-calendar id="endDate" [(ngModel)]="E_Date" [minDate]="S_Date" [showIcon]="true" placeholder="End Date" class="w-100">
                 </p-calendar>
               </div>
 

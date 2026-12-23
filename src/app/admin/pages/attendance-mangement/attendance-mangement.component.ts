@@ -31,8 +31,8 @@ export class AttendanceMangementComponent implements OnInit {
   searchQR: any;
   value1: any;
 
-  S_Date: any = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
-  E_Date: any = new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0);
+  S_Date: any = new Date();
+  E_Date: any = new Date();
   job_detail_no: string = "";
   user_type_value: string = "";
   date_and_time: string = new Date().toLocaleString("en-US", {
@@ -236,5 +236,11 @@ onBranchChange() {
       },
       error: (error: any) => {},
     });
+  }
+
+  onStartDateChange(date: Date): void {
+    if (this.E_Date && date && this.E_Date < date) {
+        this.E_Date = null;
+    }
   }
 }
